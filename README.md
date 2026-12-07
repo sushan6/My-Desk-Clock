@@ -18,7 +18,7 @@ I designed the circuit schematic and PCB in KiCad and am also working on a custo
 
 # 3D Model
 
-This is the 3D model of the clock enclosure. I designed it around the PCB so that all the components fit inside without making the clock unnecessarily bulky.
+This is the 3D model of the clock enclosure. I designed it around the PCB so that all the components fit inside without making the clock unnecessarily bulky and this is the [link](https://cad.onshape.com/documents/2dceb8f0c08f2f577131aead/w/bfdd2b6f3166948d9ebf0d34/e/8a4b874f5b0e20eeadb20202?renderMode=0&uiState=6b16bcc326c850584583f9a2) for onshape repo.
 
 <img width="370" height="179" alt="3D model" src="https://github.com/user-attachments/assets/541deb6c-161d-4264-a900-c63a6d3ecd68" />
 
