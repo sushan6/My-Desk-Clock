@@ -99,23 +99,26 @@ The following table contains the components used in the clock, along with their 
 | 10 kΩ resistors | [Robu.in](https://robu.in/product/rc0805jr-0710kl-yageo-smd-chip-resistor-10-kohm-pack-of-10/) | 3 | $0.01 | 0805 |
 | 4.7 kΩ resistors | [Robu.in](https://robu.in/product/crcw08054k70fkeac-vishay-intertech-4-7k-0805-chip-resistor/) | 3 | $0.02 | 0805 |
 | 100 kΩ resistors | [Robu.in](https://robu.in/product/rc0805fr-13100kl-yageo-smd-chip-resistor-100-kohm/) | 2 | $0.02 | 0805 |
-| 1 kΩ resistor | [Robu.in](https://robu.in/product/1k-ohm-1-4w-0805-surface-mount-chip-resistor-pack-of-10/) | 1 | $0.00 | 0805 |
-| 5.1 kΩ resistors | [Robu.in](https://robu.in/product/era6aeb102vpanasonicsmd-chip-resistor-1-kohm/) | 2 | $0.08 | Verify listing value |
+| 1 kΩ resistor | [Robu.in](https://robu.in/product/1k-ohm-1-4w-0603-surface-mount-chip-resistor-pack-of-100/) | 1 | $0.00 | 0603 (Pack of 100; verify footprint) |
+| 5.1 kΩ resistors | [Robu.in](https://robu.in/product/rt0603fre075k1l-yageo-100mw-thin-film-resistor-75v-%c2%b150ppm-%e2%84%83-%c2%b11-5-1k%cf%89-0603-chip-resistor-surface-mount-rohs/) | 2 | $0.08 | 0603 (Verify footprint) |
 | 1.78 kΩ resistor | [Mouser India](https://www.mouser.in/en/ProductDetail/Panasonic-Industry/ERJ-P06F1781V) | 1 | $0.23 | SMD |
-| 3 kΩ resistor | [Robu.in](https://robu.in/product/rc0805fr-073kl-yageo-res-thick-film-0805-3k-ohm/) | 1 | $0.00 | 0805 |
+| 3.3 kΩ resistor | [Robu.in](https://robu.in/product/rt0603fre073k3l-yageo-100mw-thin-film-resistor-%c2%b150ppm-%e2%84%83-%c2%b11-3-3k%cf%89-0603-chip-resistor-surface-mount-rohs/) | 1 | $0.01 | 0603 (Updated from 3 kΩ; verify footprint) |
 | Tactile push buttons | [Robu.in](https://robu.in/product/6x6x5mm-tactile-push-button-switch-pack-of-20/) | 5 | $0.09 | 6 × 6 mm |
 | ESP32-WROOM-32E | [Robu.in](https://robu.in/product/espressif-esp32-wroom-32-4m-32mbit-flash-wifi-bluetooth-module/) | 1 | $3.21 | Main controller |
 | DS3231M RTC | [Robu.in](https://robu.in/product/ds3231mtrl-analog-devices-real-time-clock-ic/) | 1 | $3.84 | Real-time clock |
 | BQ24074 charger IC | [Robu.in](https://robu.in/product/bq24075rgtt-texas-instruments-vqfn-16-ep3x3-battery-management-rohs/) | 1 | $1.92 | Verify exact part number |
 | TPS63031 buck-boost IC | [Robu.in](https://robu.in/product/tps63031dskr-texas-instruments-buck-boost-switching-regulator-ic/) | 1 | $1.90 | Power regulation |
+| Custom Printed Circuit Board (PCB) | [JLCPCB](https://jlcpcb.com/) | 1 | $12.00 | Custom fabrication |
+| CAD Enclosure / 3D Printed Parts | [Robu.in](https://robu.in/) | 1 | $5.00 | 3D printing / mechanical parts |
 
 ## Cost Summary
 
 | **Item** | **Cost (USD)** |
 |---|---:|
-| Components | $14.60 |
-| PCB | $12.00 |
-| **Total estimated cost** | **$26.60** |
+| Components | $14.62 |
+| PCB (JLCPCB) | $12.00 |
+| CAD / Enclosure (Robu.in) | $5.00 |
+| **Total estimated cost** | **$31.62** |
 
 
 
