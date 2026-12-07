@@ -527,7 +527,7 @@
     "last_paths": {
       "idf": "",
       "netlist": "",
-      "plot": "C:/Users/Sushan/Desktop/my alarm/gerber/",
+      "plot": "../gerber/",
       "specctra_dsn": "",
       "step": "",
       "vrml": ""
