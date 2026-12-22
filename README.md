@@ -18,27 +18,26 @@ I designed the circuit schematic and PCB in KiCad and am also working on a custo
 
 # 3D Model
 
-This is the 3D model of the clock enclosure. I designed it around the PCB so that all the components fit inside without making the clock unnecessarily bulky and this is the [link](https://cad.onshape.com/documents/2dceb8f0c08f2f577131aead/w/bfdd2b6f3166948d9ebf0d34/e/8a4b874f5b0e20eeadb20202?renderMode=0&uiState=6b16bcc326c850584583f9a2) for onshape repo.
+This is the 3D model of the clock enclosure. I designed it around the PCB so that all the components fit inside without making the clock unnecessarily bulky and this is the [link](https://cad.onshape.com/documents/f1bf49e5e4a79568e488c8d6/w/20c04003c2014ff81e8a1e5c/e/e638eb7e3b87e8d241d4a278?renderMode=0&uiState=6b2ab7d8ca9ef7d45becf25c) for onshape repo.
 
-<img width="370" height="179" alt="3D model" src="https://github.com/user-attachments/assets/541deb6c-161d-4264-a900-c63a6d3ecd68" />
+![alt text](<assects/3d model.png>)
 
 # 3D Render
 
 Here's the 3D render of the clock. It gives a better idea of how the finished enclosure is supposed to look.
-
-<img width="624" height="534" alt="3D render" src="https://github.com/user-attachments/assets/2988c435-79ba-460f-bce5-c49354b0d591" />
+![alt text](assects/3d-model-pcb2.PNG)
 
 # Physical PCB Layout
 
 The PCB was designed in KiCad. I arranged the components around the ESP32, RTC, and power management circuit while keeping the board compact enough to fit inside the enclosure.
+![alt text](assects/pcb1.png)
 
-<img width="323" height="326" alt="Physical PCB layout" src="https://github.com/user-attachments/assets/a71009a6-d55c-4bf0-b014-7da1fef2bd0e" />
 
 # Circuit Schematic
 
 The schematic shows how the different sections of the clock connect together, including the ESP32, RTC, battery charging circuit, buck-boost converter, buttons, and buzzer.
+![alt text](assects/schematics.PNG)
 
-<img width="820" height="532" alt="Circuit schematic" src="https://github.com/user-attachments/assets/669f1709-b347-49ba-8c0e-2a64fab8e93c" />
 
 # How It Works
 
@@ -63,6 +62,30 @@ The idea is to have a clock that can run without needing to stay connected to a 
 The project includes the KiCad schematic, PCB layout, and 3D enclosure model.
 
 These files can be used to inspect the circuit, modify the PCB, or manufacture your own version of the clock.
+
+## Firmware (C++ / Arduino)
+
+This project includes C++ firmware for the **ESP32-WROOM-32E** (`U1`) paired with the **DS3231M** RTC (`U2`), OLED display (`J2`), buzzer (`BZ1`), push buttons (`SW1`–`SW5`), and battery sense divider (`BAT_SENSE`).
+
+### 1. Required Libraries
+Install the following libraries in the Arduino IDE (or `platformio.ini` if using PlatformIO):
+* `Wire` (built-in)
+* `Adafruit GFX Library`
+* `Adafruit SSD1306`
+* `RTClib`
+
+### 2. Pin Mapping (Verify Against `my alarm.kicad_sch`)
+Check the net labels in `my alarm.kicad_sch` (`I2C_SDA`, `I2C_SCL`, `BTN_SET`, `BTN_UP`, `BTN_SNOOZE`, `RTC_INT`, `BAT_SENSE`, and buzzer control) and confirm they match these `#define` values in your `.ino` / `main.cpp` file:
+* **OLED / I2C:** `SDA = 21`, `SCL = 22` (`0x3C`)
+* **Buzzer:** `BUZZER_PIN = 25`
+* **Buttons (active-low to `GND`):** `BTN_SET = 26`, `BTN_UP = 27`, `BTN_SNOOZE = 32`
+* **RTC Interrupt:** `RTC_INT = 33` (external 4.7 kΩ pull-up on schematic)
+* **Battery Voltage Sense:** `BAT_SENSE = 34` (`ADC_11db`, `2×` divider scaling)
+
+### 3. Flashing the Firmware
+1. Connect your USB-to-UART programmer (`J1` / `TX0` / `RX0`) and power rail (`+3V3` / `GND`).
+2. Put the **ESP32-WROOM-32E** into bootloader mode (`ESP_BOOT` / `IO0` held low while toggling `ESP_EN`) if auto-reset is not wired.
+3. Compile and upload your C++ sketch, then open the Serial Monitor at **115200 baud** to verify startup and RTC time output.
 
 # Acknowledgements
 
@@ -108,6 +131,9 @@ The following table contains the components used in the clock, along with their 
 | DS3231M RTC | [Robu.in](https://robu.in/product/ds3231mtrl-analog-devices-real-time-clock-ic/) | 1 | $3.84 | Real-time clock |
 | BQ24074 charger IC | [Robu.in](https://robu.in/product/bq24075rgtt-texas-instruments-vqfn-16-ep3x3-battery-management-rohs/) | 1 | $1.92 | Verify exact part number |
 | TPS63031 buck-boost IC | [Robu.in](https://robu.in/product/tps63031dskr-texas-instruments-buck-boost-switching-regulator-ic/) | 1 | $1.90 | Power regulation |
+| OLED Display (0.96" SSD1306 I2C) | [Robu.in](https://robu.in/product/oled-with-ssd1306/) | 1 | $1.93 | 128×64, ₹179 (Incl. GST) |
+| Li-Po Battery (3.7V 360mAh 1S) | [Robu.in](https://robu.in/product-category/1-cell-lipo-3-7v-4-2v/) | 1 | $3.44 | Battery 1 (via J4), ₹319 (Incl. GST) |
+| CR2032 Coin Cell (2-Pack) | [Robu.in](https://robu.in/product/panasonic-cr2032-3v-lithium-coin-battery-2pcs/) | 1 | $0.53 | Battery 2 (RTC backup), ₹49 (Incl. GST) |
 | Custom Printed Circuit Board (PCB) | [JLCPCB](https://jlcpcb.com/) | 1 | $12.00 | Custom fabrication |
 | CAD Enclosure / 3D Printed Parts | [Robu.in](https://robu.in/) | 1 | $5.00 | 3D printing / mechanical parts |
 
@@ -115,12 +141,8 @@ The following table contains the components used in the clock, along with their 
 
 | **Item** | **Cost (USD)** |
 |---|---:|
-| Components | $14.62 |
+| Electronic Components | $14.62 |
+| Display & Batteries | $5.90 |
 | PCB (JLCPCB) | $12.00 |
 | CAD / Enclosure (Robu.in) | $5.00 |
-| **Total estimated cost** | **$31.62** |
-
-
-
-
-
+| **Total estimated cost** | **$37.52** |

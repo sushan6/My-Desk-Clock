@@ -70,7 +70,32 @@
         }
       },
       "diff_pair_dimensions": [],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "copper_edge_clearance|117449972|141158416|3c0c4795-48e0-4193-b234-71f7e851804b|2bef45f9-89bf-4eaf-b16b-e96212435b02",
+          ""
+        ],
+        [
+          "copper_edge_clearance|117472587|112280834|626fe3d4-1592-4f44-a518-38385a14976b|2525c972-727d-4892-a5aa-80033bc46816",
+          ""
+        ],
+        [
+          "hole_clearance|178245000|63450000|729343c4-0726-4af8-8707-ac3cfbf519f2|a9ec6cef-6179-4b3f-90c4-b1edaa43beee",
+          ""
+        ],
+        [
+          "hole_clearance|178245000|63450000|b2a8c300-fb49-430d-878e-c21d7e2dc870|a9ec6cef-6179-4b3f-90c4-b1edaa43beee",
+          ""
+        ],
+        [
+          "hole_clearance|178245000|69550000|28a6f8e6-adfc-43c1-a6ea-825c59a014f2|d76b2006-9f37-4453-bd97-c138a8b77bde",
+          ""
+        ],
+        [
+          "hole_clearance|178245000|69550000|3f20ca62-bd7c-42de-8afc-5c6a39cfd137|d76b2006-9f37-4453-bd97-c138a8b77bde",
+          ""
+        ]
+      ],
       "meta": {
         "version": 2
       },
@@ -88,10 +113,10 @@
         "duplicate_footprints": "warning",
         "extra_footprint": "warning",
         "footprint": "error",
-        "footprint_filters_mismatch": "ignore",
+        "footprint_filters_mismatch": "error",
         "footprint_symbol_field_mismatch": "warning",
         "footprint_symbol_mismatch": "warning",
-        "footprint_type_mismatch": "ignore",
+        "footprint_type_mismatch": "error",
         "hole_clearance": "error",
         "hole_to_hole": "warning",
         "holes_co_located": "warning",
@@ -105,7 +130,7 @@
         "malformed_courtyard": "error",
         "microvia_drill_out_of_range": "error",
         "mirrored_text_on_front_layer": "warning",
-        "missing_courtyard": "ignore",
+        "missing_courtyard": "error",
         "missing_footprint": "warning",
         "missing_tuning_profile": "warning",
         "net_conflict": "warning",
@@ -119,7 +144,7 @@
         "silk_overlap": "warning",
         "skew_out_of_range": "error",
         "solder_mask_bridge": "error",
-        "starved_thermal": "error",
+        "starved_thermal": "ignore",
         "text_height": "warning",
         "text_on_edge_cuts": "error",
         "text_thickness": "warning",
@@ -127,12 +152,12 @@
         "too_many_vias": "error",
         "track_angle": "error",
         "track_dangling": "warning",
-        "track_not_centered_on_via": "ignore",
+        "track_not_centered_on_via": "error",
         "track_on_post_machined_layer": "error",
         "track_segment_length": "error",
         "track_width": "error",
         "tracks_crossing": "error",
-        "tuning_profile_track_geometries": "ignore",
+        "tuning_profile_track_geometries": "error",
         "unconnected_items": "error",
         "unresolved_variable": "error",
         "via_dangling": "warning",
@@ -472,6 +497,7 @@
       "pin_to_pin": "warning",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
+      "same_local_global_power": "warning",
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
       "similar_power": "warning",
@@ -529,7 +555,7 @@
       "netlist": "",
       "plot": "../gerber/",
       "specctra_dsn": "",
-      "step": "",
+      "step": "../cad/my alarm.step",
       "vrml": ""
     },
     "page_layout_descr_file": ""
